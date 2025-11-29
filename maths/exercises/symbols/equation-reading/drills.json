@@ -1,0 +1,261 @@
+{
+  "drills": [
+    {
+      "id": "B01",
+      "level": "beginner",
+      "type": "identify_symbols",
+      "prompt": "Identify each symbol's type: function, variable, constant, or operator",
+      "example": "f(x) + 2",
+      "solution": "f: function, x: variable, +: operator, 2: constant"
+    },
+    {
+      "id": "B02",
+      "level": "beginner",
+      "type": "rewrite_words",
+      "prompt": "Rewrite this expression in complete English sentences",
+      "example": "∑_{i=1}^{n} i",
+      "solution": "The sum of i from i equals 1 to n"
+    },
+    {
+      "id": "B03",
+      "level": "beginner",
+      "type": "identify_purpose",
+      "prompt": "What does this expression compute or represent?",
+      "example": "n!",
+      "solution": "The product of all positive integers from 1 to n"
+    },
+    {
+      "id": "B04",
+      "level": "beginner",
+      "type": "identify_changing",
+      "prompt": "What changes? What stays fixed?",
+      "example": "∏_{k=1}^{m} k",
+      "solution": "Changes: k (index from 1 to m). Fixed: m (upper limit)"
+    },
+    {
+      "id": "B05",
+      "level": "beginner",
+      "type": "rewrite_pseudocode",
+      "prompt": "Write this as pseudocode or Python-like syntax",
+      "example": "|x - y|",
+      "solution": "abs(x - y)"
+    },
+    {
+      "id": "B06",
+      "level": "beginner",
+      "type": "identify_symbols",
+      "prompt": "Classify each symbol",
+      "example": "⌊x/2⌋",
+      "solution": "⌊⌋: floor function, x: variable, /: operator, 2: constant"
+    },
+    {
+      "id": "B07",
+      "level": "beginner",
+      "type": "rewrite_words",
+      "prompt": "Read this expression aloud in words",
+      "example": "√(a² + b²)",
+      "solution": "The square root of a squared plus b squared"
+    },
+    {
+      "id": "B08",
+      "level": "beginner",
+      "type": "identify_purpose",
+      "prompt": "What mathematical object does this represent?",
+      "example": "{x ∈ ℕ : x < 10}",
+      "solution": "The set of natural numbers less than 10"
+    },
+    {
+      "id": "B09",
+      "level": "beginner",
+      "type": "identify_changing",
+      "prompt": "Which symbols are free variables vs bound indices?",
+      "example": "lim_{x→0} f(x)",
+      "solution": "Bound: x (in limit). Free: f (function name)"
+    },
+    {
+      "id": "B10",
+      "level": "beginner",
+      "type": "rewrite_pseudocode",
+      "prompt": "Express as code",
+      "example": "C(n, k)",
+      "solution": "binomial(n, k) or math.comb(n, k)"
+    },
+    {
+      "id": "I01",
+      "level": "intermediate",
+      "type": "identify_symbols",
+      "prompt": "Identify all symbols and their roles",
+      "example": "∑_{i=1}^{n} a_i · 𝟙_{i mod 2 = 0}",
+      "solution": "∑: summation, i: index, n: bound, a_i: sequence, 𝟙: indicator, mod: operator"
+    },
+    {
+      "id": "I02",
+      "level": "intermediate",
+      "type": "rewrite_words",
+      "prompt": "Translate to English with all conditions",
+      "example": "∑_{1≤i≤n, i odd} i²",
+      "solution": "The sum of i squared for all odd i from 1 to n"
+    },
+    {
+      "id": "I03",
+      "level": "intermediate",
+      "type": "identify_purpose",
+      "prompt": "What does this compute?",
+      "example": "𝔼[X] = ∑_x x·P(X=x)",
+      "solution": "The expected value (mean) of random variable X"
+    },
+    {
+      "id": "I04",
+      "level": "intermediate",
+      "type": "identify_changing",
+      "prompt": "Identify all varying indices and fixed parameters",
+      "example": "∑_{i=1}^{n} ∑_{j=1}^{m} a_{ij}",
+      "solution": "Varying: i (1 to n), j (1 to m). Fixed: n, m, {a_{ij}} values"
+    },
+    {
+      "id": "I05",
+      "level": "intermediate",
+      "type": "rewrite_pseudocode",
+      "prompt": "Write as nested loops",
+      "example": "∏_{p≤x, p prime} (1 - 1/p)",
+      "solution": "product = 1\\nfor p in primes_up_to(x):\\n    product *= (1 - 1/p)"
+    },
+    {
+      "id": "I06",
+      "level": "intermediate",
+      "type": "identify_symbols",
+      "prompt": "Classify the piecewise components",
+      "example": "f(x) = {x² if x≥0; -x if x<0}",
+      "solution": "f: function name, x: variable, x², -x: branch expressions, conditions: x≥0, x<0"
+    },
+    {
+      "id": "I07",
+      "level": "intermediate",
+      "type": "rewrite_words",
+      "prompt": "Verbalize the norm definition",
+      "example": "‖x‖₂ = √(∑_{i=1}^{n} x_i²)",
+      "solution": "The L-two norm of x equals the square root of the sum from i=1 to n of x sub i squared"
+    },
+    {
+      "id": "I08",
+      "level": "intermediate",
+      "type": "identify_purpose",
+      "prompt": "What property does this define?",
+      "example": "∫_{-∞}^{∞} f(x)dx = 1",
+      "solution": "The normalization condition for a probability density function"
+    },
+    {
+      "id": "I09",
+      "level": "intermediate",
+      "type": "identify_changing",
+      "prompt": "What varies in the expansion?",
+      "example": "(a+b)ⁿ = ∑_{k=0}^{n} C(n,k)a^{n-k}b^k",
+      "solution": "Varying: k (0 to n), exponents n-k and k. Fixed: a, b, n"
+    },
+    {
+      "id": "I10",
+      "level": "intermediate",
+      "type": "rewrite_pseudocode",
+      "prompt": "Translate the conditional probability",
+      "example": "P(A|B) = P(A∩B)/P(B)",
+      "solution": "prob_A_given_B = prob_A_and_B / prob_B"
+    },
+    {
+      "id": "A01",
+      "level": "advanced",
+      "type": "identify_symbols",
+      "prompt": "Identify all number-theoretic functions",
+      "example": "(f*g)(n) = ∑_{d|n} f(d)g(n/d)",
+      "solution": "*: Dirichlet convolution, f,g: arithmetic functions, d: divisor, |: divides"
+    },
+    {
+      "id": "A02",
+      "level": "advanced",
+      "type": "rewrite_words",
+      "prompt": "Read the Möbius inversion",
+      "example": "∑_{d|n} μ(d) = [n=1]",
+      "solution": "The sum of the Möbius function over all divisors of n equals 1 if n is 1, else 0"
+    },
+    {
+      "id": "A03",
+      "level": "advanced",
+      "type": "identify_purpose",
+      "prompt": "What asymptotic result does this express?",
+      "example": "π(x) ~ x/log(x)",
+      "solution": "The Prime Number Theorem: density of primes asymptotically approaches 1/log(x)"
+    },
+    {
+      "id": "A04",
+      "level": "advanced",
+      "type": "identify_changing",
+      "prompt": "What varies in the Euler product?",
+      "example": "∑_{n=1}^{∞} 1/n^s = ∏_{p prime} 1/(1-p^{-s})",
+      "solution": "LHS: n varies. RHS: p varies over primes. Fixed: s (complex parameter)"
+    },
+    {
+      "id": "A05",
+      "level": "advanced",
+      "type": "rewrite_pseudocode",
+      "prompt": "Code the sieve sum",
+      "example": "∑_{n≤x} Λ(n)",
+      "solution": "sum(von_mangoldt(n) for n in range(1, x+1))"
+    },
+    {
+      "id": "A06",
+      "level": "advanced",
+      "type": "identify_symbols",
+      "prompt": "Parse the Ramanujan sum",
+      "example": "c_q(n) = ∑_{gcd(a,q)=1, 1≤a≤q} e^{2πian/q}",
+      "solution": "c_q: Ramanujan sum, gcd: greatest common divisor, e: exponential, 2πi: complex constant"
+    },
+    {
+      "id": "A07",
+      "level": "advanced",
+      "type": "rewrite_words",
+      "prompt": "Verbalize the Chebyshev function",
+      "example": "ϑ(x) = ∑_{p≤x} log(p)",
+      "solution": "Theta of x equals the sum of the logarithm of p over all primes p up to x"
+    },
+    {
+      "id": "A08",
+      "level": "advanced",
+      "type": "identify_purpose",
+      "prompt": "What transformation does this define?",
+      "example": "f̂(ξ) = ∫_{-∞}^{∞} f(x)e^{-2πixξ}dx",
+      "solution": "The Fourier transform: converts time/space domain to frequency domain"
+    },
+    {
+      "id": "A09",
+      "level": "advanced",
+      "type": "identify_changing",
+      "prompt": "What's fixed vs varying in the Legendre symbol?",
+      "example": "(a/p) ≡ a^{(p-1)/2} (mod p)",
+      "solution": "Fixed: p (odd prime). Varying: a (integer being tested for quadratic residuosity)"
+    },
+    {
+      "id": "A10",
+      "level": "advanced",
+      "type": "rewrite_pseudocode",
+      "prompt": "Code the generating function identity",
+      "example": "∑_{n=0}^{∞} x^n = 1/(1-x)",
+      "solution": "# For |x| < 1:\\nsum(x**n for n in range(infinity)) == 1/(1-x)"
+    }
+  ],
+  "metadata": {
+    "version": "1.0",
+    "created": "2025-11-29",
+    "total_drills": 30,
+    "levels": {
+      "beginner": 10,
+      "intermediate": 10,
+      "advanced": 10
+    },
+    "drill_types": [
+      "identify_symbols",
+      "rewrite_words",
+      "rewrite_pseudocode",
+      "identify_changing",
+      "identify_purpose"
+    ]
+  }
+}
