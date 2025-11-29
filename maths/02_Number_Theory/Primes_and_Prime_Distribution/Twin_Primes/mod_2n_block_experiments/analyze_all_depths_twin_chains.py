@@ -4,6 +4,7 @@
 analyze_all_depths_twin_chains.py
 
 Find recursive twin prime wrap chains to arbitrary depth.
+Includes triplet analysis for terminal twins.
 Writes all chains to CSV, displays only depth >= 4 in terminal.
 """
 
@@ -14,6 +15,68 @@ import csv
 def primes_up_to(n):
     """Generate all primes up to n using sympy."""
     return list(sp.primerange(2, n+1))
+
+def is_in_triplet_123(p):
+    """Check if p is in triplet (1,2,3)"""
+    return p in [1, 2, 3]
+
+def is_in_triplet_357(p):
+    """Check if p is in triplet (3,5,7)"""
+    return p in [3, 5, 7]
+
+def check_terminal_triplet_extension(twin_pair):
+    """
+    For terminal twin pairs, check extensions with prime moduli {2,3,5}
+    and track triplet involvement
+    """
+    p1, p2 = twin_pair
+    prime_moduli = [2, 3, 5]
+    extensions = []
+    
+    for m in prime_moduli:
+        r1 = p1 % m
+        r2 = p2 % m
+        
+        # Check for wrap event
+        if r1 + 2 != r2:
+            q1 = p1 // m
+            
+            # Check if m and q1 are prime
+            m_is_prime = sp.isprime(m)
+            q1_is_prime = sp.isprime(q1)
+            
+            # Check if m and q1 are twin primes
+            m_is_twin = sp.isprime(m) and (sp.isprime(m - 2) or sp.isprime(m + 2))
+            q1_is_twin = sp.isprime(q1) and (sp.isprime(q1 - 2) or sp.isprime(q1 + 2))
+            
+            # Get partners
+            m_partner = (m - 2 if sp.isprime(m - 2) else m + 2) if m_is_twin else None
+            q1_partner = (q1 - 2 if sp.isprime(q1 - 2) else q1 + 2) if q1_is_twin else None
+            
+            # Check triplet membership
+            m_in_123 = is_in_triplet_123(m)
+            m_in_357 = is_in_triplet_357(m)
+            q1_in_123 = is_in_triplet_123(q1)
+            q1_in_357 = is_in_triplet_357(q1)
+            
+            extensions.append({
+                'm': m,
+                'q1': q1,
+                'r1': r1,
+                'r2': r2,
+                'm_is_prime': m_is_prime,
+                'q1_is_prime': q1_is_prime,
+                'm_is_twin': m_is_twin,
+                'q1_is_twin': q1_is_twin,
+                'm_partner': m_partner,
+                'q1_partner': q1_partner,
+                'm_in_triplet_123': m_in_123,
+                'm_in_triplet_357': m_in_357,
+                'q1_in_triplet_123': q1_in_123,
+                'q1_in_triplet_357': q1_in_357
+            })
+    
+    return extensions
 
 # Generate primes and twin primes
 MAX_PRIME = 100000
@@ -168,8 +231,28 @@ for level0_event in level0_wraps:
 
 print(f"Found {len(all_chains)} recursive chains\n")
 
-# Write all chains to CSV
-csv_filename = 'all_recursive_twin_chains.csv'
+# Identify terminal pairs (depth >= 3) for triplet analysis
+terminal_pairs_for_analysis = set()
+for chain_data in all_chains:
+    if chain_data['max_depth'] >= 3:
+        chain = chain_data['chain']
+        if chain:
+            final_level = chain[-1]
+            final_pair = final_level['pair']
+            terminal_pairs_for_analysis.add(final_pair)
+
+# Analyze terminal pairs with triplet extensions
+print(f"Analyzing {len(terminal_pairs_for_analysis)} terminal pairs for triplet extensions...")
+terminal_triplet_data = {}
+for terminal_pair in terminal_pairs_for_analysis:
+    extensions = check_terminal_triplet_extension(terminal_pair)
+    if extensions:
+        terminal_triplet_data[terminal_pair] = extensions
+
+print(f"Found triplet extensions for {len(terminal_triplet_data)} terminal pairs\n")
+
+# Write all chains to CSV with triplet information
+csv_filename = 'all_recursive_twin_chains_with_triplets.csv'
 with open(csv_filename, 'w', newline='', encoding='utf-8') as csvfile:
     writer = csv.writer(csvfile)
     
@@ -177,7 +260,11 @@ with open(csv_filename, 'w', newline='', encoding='utf-8') as csvfile:
     writer.writerow([
         'Chain_ID', 'Max_Depth', 'Level0_Pair', 'Level0_m', 'Level0_m_partner', 
         'Level0_q1', 'Level0_q1_partner', 'Level0_r1',
-        'Recursive_Path', 'Final_Pair', 'Final_m', 'Final_q1'
+        'All_m_Values', 'All_q1_Values',
+        'Recursive_Path', 'Final_Pair', 'Final_m', 'Final_q1',
+        'Terminal_Triplet_Extensions', 'Terminal_m_Values', 'Terminal_q1_Values',
+        'Terminal_m_in_123', 'Terminal_m_in_357', 'Terminal_q1_in_123', 'Terminal_q1_in_357',
+        'Terminal_Both_Triplets'
     ])
     
     # Write each chain
@@ -193,6 +280,14 @@ with open(csv_filename, 'w', newline='', encoding='utf-8') as csvfile:
             path_parts.append(f"L{level['depth']}:{level['pair']}")
         recursive_path = " -> ".join(path_parts)
         
+        # Collect all m and q1 values throughout the chain
+        all_m_values = [level0_event['m']]
+        all_q1_values = [level0_event['q1']]
+        
+        for level in chain:
+            all_m_values.append(level['event']['m'])
+            all_q1_values.append(level['event']['q1'])
+        
         # Get final level info
         if chain:
             final_level = chain[-1]
@@ -205,6 +300,50 @@ with open(csv_filename, 'w', newline='', encoding='utf-8') as csvfile:
             final_m = level0_event['m']
             final_q1 = level0_event['q1']
         
+        # Get triplet extension info for terminal pair
+        triplet_ext_count = 0
+        terminal_m_values = []
+        terminal_q1_values = []
+        m_in_123_list = []
+        m_in_357_list = []
+        q1_in_123_list = []
+        q1_in_357_list = []
+        both_triplets_count = 0
+        
+        if final_pair in terminal_triplet_data:
+            extensions = terminal_triplet_data[final_pair]
+            triplet_ext_count = len(extensions)
+            
+            for ext in extensions:
+                terminal_m_values.append(ext['m'])
+                terminal_q1_values.append(ext['q1'])
+                
+                if ext['m_in_triplet_123']:
+                    m_in_123_list.append(ext['m'])
+                if ext['m_in_triplet_357']:
+                    m_in_357_list.append(ext['m'])
+                if ext['q1_in_triplet_123']:
+                    q1_in_123_list.append(ext['q1'])
+                if ext['q1_in_triplet_357']:
+                    q1_in_357_list.append(ext['q1'])
+                
+                # Count cases where both m and q1 are in triplets
+                if (ext['m_in_triplet_123'] or ext['m_in_triplet_357']) and \
+                   (ext['q1_in_triplet_123'] or ext['q1_in_triplet_357']):
+                    both_triplets_count += 1
+        
+        # Format triplet info for CSV
+        terminal_m_str = ','.join(map(str, terminal_m_values)) if terminal_m_values else ''
+        terminal_q1_str = ','.join(map(str, terminal_q1_values)) if terminal_q1_values else ''
+        m_in_123_str = ','.join(map(str, m_in_123_list)) if m_in_123_list else ''
+        m_in_357_str = ','.join(map(str, m_in_357_list)) if m_in_357_list else ''
+        q1_in_123_str = ','.join(map(str, q1_in_123_list)) if q1_in_123_list else ''
+        q1_in_357_str = ','.join(map(str, q1_in_357_list)) if q1_in_357_list else ''
+        
+        # Format all m and q1 values
+        all_m_str = ','.join(map(str, all_m_values))
+        all_q1_str = ','.join(map(str, all_q1_values))
+        
         writer.writerow([
             chain_id,
             max_depth,
@@ -214,10 +353,20 @@ with open(csv_filename, 'w', newline='', encoding='utf-8') as csvfile:
             level0_event['q1'],
             level0_event['q1_partner'],
             level0_event['r1'],
+            all_m_str,
+            all_q1_str,
             recursive_path,
             str(final_pair),
             final_m,
-            final_q1
+            final_q1,
+            triplet_ext_count,
+            terminal_m_str,
+            terminal_q1_str,
+            m_in_123_str,
+            m_in_357_str,
+            q1_in_123_str,
+            q1_in_357_str,
+            both_triplets_count
         ])
 
 print(f"All chains written to {csv_filename}\n")
@@ -256,6 +405,28 @@ if depth_4_plus:
                   f"q1={event['q1']} (twin with {event['q1_partner']})")
             print(f"{indent}   Division: {pair[0]} = {event['q1']}x{event['m']} + {event['r1']}")
             print()
+        
+        # Show triplet extensions for terminal pair
+        if chain:
+            final_pair = chain[-1]['pair']
+            if final_pair in terminal_triplet_data:
+                extensions = terminal_triplet_data[final_pair]
+                print(f"  TERMINAL PAIR {final_pair} - TRIPLET EXTENSIONS (prime moduli {{2,3,5}}):")
+                for ext in extensions:
+                    triplets = []
+                    if ext['m_in_triplet_123']:
+                        triplets.append(f"m={ext['m']} in (1,2,3)")
+                    if ext['m_in_triplet_357']:
+                        triplets.append(f"m={ext['m']} in (3,5,7)")
+                    if ext['q1_in_triplet_123']:
+                        triplets.append(f"q1={ext['q1']} in (1,2,3)")
+                    if ext['q1_in_triplet_357']:
+                        triplets.append(f"q1={ext['q1']} in (3,5,7)")
+                    
+                    triplet_str = ", ".join(triplets) if triplets else "No triplets"
+                    twin_str = " [TWIN, can recurse]" if ext['q1_is_twin'] else ""
+                    print(f"    m={ext['m']} -> q1={ext['q1']}{twin_str} | {triplet_str}")
+                print()
         
         print("-" * 120)
         print()
